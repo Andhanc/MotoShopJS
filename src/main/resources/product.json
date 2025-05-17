@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Мотошлем AGV K1",
+    "description": "Спортивный мотошлем AGV K1",
+    "price": 15000.0,
+    "category": "Шлемы",
+    "imageUrl": "/images/helmets/agv-k1.jpg",
+    "stock": 10,
+    "brand": "AGV",
+    "size": "M",
+    "color": "Черный"
+  },
+  {
+    "name": "Куртка Alpinestars T-GP Plus",
+    "description": "Спортивная мотоциклетная куртка",
+    "price": 25000.0,
+    "category": "Куртки",
+    "imageUrl": "/images/jackets/alpinestars-tgp.jpg",
+    "stock": 5,
+    "brand": "Alpinestars",
+    "size": "L",
+    "color": "Красный"
+  },
+  {
+    "name": "Перчатки Dainese Full Metal Pro",
+    "description": "Спортивные перчатки с защитой",
+    "price": 12000.0,
+    "category": "Перчатки",
+    "imageUrl": "/images/gloves/dainese-full-metal.jpg",
+    "stock": 8,
+    "brand": "Dainese",
+    "size": "M",
+    "color": "Черный"
+  },
+  {
+    "name": "Мотошлем Shoei NXR2",
+    "description": "Спортивно-туристический шлем",
+    "price": 35000.0,
+    "category": "Шлемы",
+    "imageUrl": "/images/helmets/shoei-nxr2.jpg",
+    "stock": 7,
+    "brand": "Shoei",
+    "size": "L",
+    "color": "Белый"
+  },
+  {
+    "name": "Брюки Dainese New Drake Air",
+    "description": "Летние мотоциклетные брюки",
+    "price": 18000.0,
+    "category": "Брюки",
+    "imageUrl": "/images/trousers/dainese-drake.jpg",
+    "stock": 12,
+    "brand": "Dainese",
+    "size": "52",
+    "color": "Черный"
+  },
+  {
+    "name": "Балаклава Alpinestars",
+    "description": "Тонкая балаклава для комфортной езды",
+    "price": 2000.0,
+    "category": "Балаклавы",
+    "imageUrl": "/images/balaclavas/alpinestars.jpg",
+    "stock": 20,
+    "brand": "Alpinestars",
+    "size": "M",
+    "color": "Черный"
+  },
+  {
+    "name": "Комбинезон Dainese Laguna Seca 4",
+    "description": "Спортивный комбинезон для трека",
+    "price": 45000.0,
+    "category": "Комбинезоны",
+    "imageUrl": "/images/overalls/dainese-laguna.jpg",
+    "stock": 3,
+    "brand": "Dainese",
+    "size": "54",
+    "color": "Красный"
+  },
+  {
+    "name": "Ботинки Alpinestars SMX-6",
+    "description": "Спортивные мотоциклетные ботинки",
+    "price": 22000.0,
+    "category": "Обувь",
+    "imageUrl": "/images/shoes/alpinestars-smx6.jpg",
+    "stock": 6,
+    "brand": "Alpinestars",
+    "size": "42",
+    "color": "Черный"
+  }
+] 

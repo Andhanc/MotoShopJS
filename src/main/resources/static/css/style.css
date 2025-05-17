@@ -1,0 +1,926 @@
+body{
+    background-image: url('/img/fon.jpg'); 
+    background-size: cover; 
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+    margin: 0; 
+    height: 100vh; 
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 1;
+  }
+  
+  body * {
+    position: relative;
+    z-index: 2;
+  }
+
+h1{
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 75px;
+}
+
+h2{
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    position: relative;
+    font-weight: 600;
+    margin-bottom: 75px;
+    margin-top: 150px;
+
+}
+
+h3{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: white;
+    font-weight: 100;
+    font-size: 25px;
+}
+
+h4{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+h5{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+#gm{
+    position: relative;
+    bottom: 15px;
+}
+
+.info{
+    text-align: center;
+    margin-top: 10%;
+}
+
+
+header {
+    display: flex;
+    align-items: center; 
+    background-color: rgba(0, 0, 0, 0.6); 
+    padding: 10px 20px;
+    color: white; 
+    height: 6vh;
+}
+
+#headers #logotype{
+    width: 128px;
+    height: 128px;
+}
+
+#first-element{
+    margin-left: 20px;
+}
+
+header .items {
+    text-decoration: none;
+    color: white;
+    margin-right: 39px;
+    font-size: 17px;
+    font-family: Arial, Helvetica, sans-serif; 
+    transition: all 0.3s ease;
+}
+
+.items:hover {
+    color: #6a6a6a; 
+    transform: scale(1.1); 
+}
+
+.items::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px; 
+    left: 0;
+    background-color: #6a6a6a; 
+    transition: width 0.3s ease;
+}
+
+.items:hover::after {
+    width: 100%; 
+}
+
+
+header p {
+    color: white;
+    margin-right: 20px;
+    font-size: 17px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+#register-button {
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: white;
+    border: 2px white solid;
+    border-radius: 25px;
+    padding: 10px 30px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 3%;
+    transition: transform 0.2s ease, background-color 0.2s ease; 
+}
+
+#register-button:hover {
+    transform: scale(1.05);
+}
+
+header img {
+    margin-left: 8%;
+    margin-right: 8%;
+    position: relative;
+    top: 50px;
+}
+
+#products-firts{
+    display: flex;
+    background-color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin: 0% 2%;
+    border-radius: 15px 15px 0px 0px;
+}
+
+#products-second{
+    display: flex;
+    background-color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin: 0% 2%;
+    border-radius: 0px 0px 15px 15px;
+    border-top: 1px solid rgb(165, 165, 165);
+}
+
+#first-items:not(:last-child) {
+    border-right: 1px solid rgb(165, 165, 165); 
+    padding-right: 30px; 
+  }
+  
+  #first-items h4 {
+    margin-bottom: 10px; 
+  }
+
+
+#first-items{
+    width: 400px;
+    color: black;
+    display: flex;
+    margin-left: 3%;
+   height: 275px;
+   text-decoration: none;
+}
+
+#first-items img {
+    transition: transform 0.3s ease; 
+    width: 196px;
+    height: 196px;
+}
+
+#first-items:hover img {
+    transform: scale(1.1); 
+}
+
+#first-items img{
+    margin-left: 30%;
+    margin-right: 1%;
+    position: relative;
+    top: 10%;
+}
+
+#first-items h4{
+    position: relative;
+    top: 3%;
+    right: 8%;
+}
+
+#second-items:not(:last-child) {
+    border-right: 1px solid rgb(165, 165, 165); 
+    padding-right: 30px; 
+  }
+
+
+#second-items{
+    width: 300px;
+    color: black;
+    display: flex;
+    margin-left: 3%;
+   height: 275px;
+   text-decoration: none;
+}
+
+#second-items img {
+    transition: transform 0.3s ease;
+    width: 156px;
+    height: 156px;
+}
+
+#second-items:hover img {
+    transform: scale(1.1); 
+}
+
+
+#trsrs{
+    margin-left: 30%;
+    position: relative;
+    top: 15%;
+}
+
+#ovrls{
+    margin-left: 20%;
+    position: relative;
+    top: 15%;
+}
+
+#shoes{
+    margin-left: 25%;
+    position: relative;
+    top: 15%;
+}
+
+#balcl{
+    position: relative;
+    top: 15%;
+}
+
+#second-items h5{
+    position: relative;
+    top: 2%;
+    right: 10%;
+}
+
+.infos{
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.6); 
+    height: 800px;
+}
+
+.infos h2{
+    position: relative;
+    top: 100px;
+}
+
+
+#qualitys{
+    display: flex;
+    margin-top: 15%;
+}
+
+#info-items{
+    margin-left: 20%;
+}
+
+#qualitys img{
+    background-color: white;
+    border-radius: 50%;
+    padding: 7px;
+}
+
+#qualitys h5{
+    color: white;
+    font-size: 25px;
+}
+
+#qualitys h3{
+    font-size: 20px;
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#quality{
+    margin-left: 15%;
+    border-right: 1px solid rgb(165, 165, 165); 
+    padding-right: 4%; 
+    margin-bottom: 5%;
+}
+
+#qualitys img{
+    width: 86px;
+    height: 86px;
+}
+
+#original{
+    margin-left: 4.5%;
+    border-right: 1px solid rgb(165, 165, 165); 
+    padding-right: 5%;
+    margin-bottom: 5%; 
+}
+
+#support{
+    margin-left: 5%;
+    margin-bottom: 5%;
+}
+
+
+#choosings{
+    text-align: center;
+}
+
+#choosings hr{
+    color: white;
+}
+
+#choosings h2{
+    color: white;
+    font-size: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+footer{
+    background-color: white;
+    height: 350px;
+    text-align: center;
+}
+
+#social-network{
+    display: flex;
+}
+
+#inst{
+    margin-left: 39%; 
+    margin-top: 5%;
+    transition: transform 0.3s ease;
+}
+
+#inst:hover{
+    margin-left: 39%; 
+    margin-top: 5%;
+    transform: scale(1.1);
+}
+
+
+
+footer p{
+    margin-top: 5%;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#tg{
+    margin-left: 5%;
+    margin-top: 5%;
+    transition: transform 0.3s ease;
+}
+
+#tg:hover{
+    width: 64px;
+    height: 64px;
+    transform: scale(1.1);
+}
+
+#vk{
+    margin-left: 5%;
+    margin-top: 5%;
+    transition: transform 0.3s ease;
+}
+
+#vk:hover{
+    width: 64px;
+    height: 64px;
+    transform: scale(1.1);
+}
+
+
+
+
+#social-network img{
+    width: 64px;
+    height: 64px;
+}
+
+
+
+.swiper-container{
+    display: none;
+}
+
+
+
+
+@media (max-width: 768px) {
+    #products-firts, #products-second {
+        display: none;
+    }
+    
+
+    /* Показываем слайдер */
+    .swiper-container {
+        display: block;
+        width: 90%;
+        background-color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin: auto;
+    }
+
+    .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px;
+        box-sizing: border-box;
+        width: auto;
+    }
+
+    .swiper-slide img {
+        width: 80%;
+        height: auto;
+    }
+
+    
+    
+    h1{
+        color: white;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-size: 75px;
+    }
+    
+    h2{
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        position: relative;
+        font-weight: 600;
+        margin-bottom: 75px;
+        margin-top: 150px;
+    
+    }
+    
+    h3{
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        color: white;
+        font-weight: 100;
+        font-size: 25px;
+    }
+    
+    h4{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+    }
+    
+    h5{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+    }
+    
+    #gm{
+        position: relative;
+        bottom: 15px;
+    }
+    
+    .info{
+        text-align: center;
+        margin-top: 15%;
+    }
+    
+    
+    header {
+        display: flex;
+        align-items: center; 
+        background-color: rgba(0, 0, 0, 0.6); 
+        padding: 10px 20px;
+        color: white; 
+        height: 8vh;
+    }
+    
+    #headers img{
+        display: none;
+    }
+    
+    header .items {
+        text-decoration: none;
+        color: white;
+        margin-right: 30px;
+        font-size: 16px;
+        font-family: Arial, Helvetica, sans-serif; 
+        transition: all 0.3s ease;
+    }
+    
+    .items:hover {
+        color: #6a6a6a; 
+        transform: scale(1.1); 
+    }
+    
+    .items::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px; 
+        left: 0;
+        background-color: #6a6a6a; 
+        transition: width 0.3s ease;
+    }
+    
+    .items:hover::after {
+        width: 100%; 
+    }
+    
+    
+    header p {
+        display: none;
+    }
+    
+    
+    #register-button {
+        background-color: rgba(0, 0, 0, 0.6); 
+        color: white;
+        border: 2px white solid;
+        border-radius: 25px;
+        padding: 10px 30px;
+        cursor: pointer;
+        font-size: 16px;
+        position: relative;
+        left: 40px;
+        transition: transform 0.2s ease, background-color 0.2s ease; 
+    }
+    
+    #register-button:hover {
+        transform: scale(1.05);
+    }
+    
+    
+    
+    .infos{
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.6); 
+        height: 700px;
+    }
+    
+    .infos h2{
+        position: relative;
+        top: 100px;
+    }
+    
+    
+    #qualitys{
+        display: flex;
+        margin-top: 15%;
+        justify-content: space-between; /* Распределяет блоки с равными отступами */
+        align-items: center; /* Вертикальное выравнивание (если требуется) */
+        padding: 0 20px; 
+    }
+    
+    #info-items{
+        margin-left: 20%;
+    }
+    
+    #qualitys img{
+        background-color: white;
+        border-radius: 50%;
+        padding: 7px;
+    }
+    
+    #qualitys h5{
+        color: white;
+        font-size: 20px;
+    }
+    
+    #qualitys h3{
+        font-size: 15px;
+        color: white;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    
+    #quality{
+        border-right: 1px solid rgb(165, 165, 165);  
+        margin-bottom: 5%;
+        position: relative;
+        right: 60px;
+    }
+    
+    #qualitys img{
+        width: 86px;
+        height: 86px;
+    }
+    
+    #original{
+        right: 45px;
+        border-right: 1px solid rgb(165, 165, 165); 
+        position: relative;
+        margin-bottom: 5%; 
+    }
+    
+    #support{
+        position: relative;
+        margin-bottom: 5%;
+        right: 20px;
+        
+    }
+    
+    
+    #choosings{
+        text-align: center;
+    }
+    
+    #choosings hr{
+        color: white;
+    }
+    
+    #choosings h2{
+        color: white;
+        font-size: 20px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    
+    footer{
+        background-color: white;
+        height: 250px;
+        text-align: center;
+    }
+    
+    #social-network{
+        display: flex;
+    }
+
+    #inst{
+        margin-left: 32.5%; 
+        margin-top: 5%;
+    }
+    
+    footer p{
+        margin-top: 10%;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    
+    #social-item{
+        margin-left: 5%;
+        margin-top: 5%;
+    }
+
+    #social-network img{
+        width: 64px;
+        height: 64px;
+    }
+}
+
+@media (max-width: 425px) {
+    #products-firts, #products-second {
+        display: none;
+    }
+    
+
+    /* Показываем слайдер */
+    .swiper-container {
+        display: block;
+        width: 90%;
+        background-color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin: auto;
+    }
+
+    .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px;
+        box-sizing: border-box;
+        width: auto;
+    }
+
+    .swiper-slide img {
+        width: 75%;
+        height: auto;
+    }
+
+    
+    
+    h1{
+        color: white;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-size: 50px;
+    }
+    
+    h2{
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        position: relative;
+        font-weight: 600;
+        margin-bottom: 75px;
+        margin-top: 150px;
+    
+    }
+    
+    h3{
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        color: white;
+        font-weight: 100;
+        font-size: 20px;
+    }
+    
+    h4{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+    }
+    
+    h5{
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+    }
+    
+    #gm{
+        position: relative;
+        bottom: 15px;
+    }
+    
+    .info{
+        text-align: center;
+        margin-top: 15%;
+    }
+    
+    
+    header {
+        display: flex;
+        align-items: center; 
+        background-color: rgba(0, 0, 0, 0.6); 
+        padding: 10px 20px;
+        color: white; 
+        height: 8vh;
+    }
+    
+    #headers img{
+        display: none;
+    }
+    
+    header .items {
+        text-decoration: none;
+        color: white;
+        margin-right: 20px;
+        font-size: 12px;
+        font-family: Arial, Helvetica, sans-serif; 
+        transition: all 0.3s ease;
+    }
+    
+    .items:hover {
+        color: #6a6a6a; 
+        transform: scale(1.1); 
+    }
+    
+    .items::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px; 
+        left: 0;
+        background-color: #6a6a6a; 
+        transition: width 0.3s ease;
+    }
+    
+    .items:hover::after {
+        width: 100%; 
+    }
+    
+    
+    header p {
+        display: none;
+    }
+    
+    
+    #register-button {
+        display: none;
+    }
+    
+    #register-button:hover {
+        transform: scale(1.05);
+    }
+    
+    
+    
+    .infos{
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.6); 
+        height: 600px;
+    }
+    
+    .infos h2{
+        position: relative;
+        top: 100px;
+    }
+    
+    
+    #qualitys{
+        display: flex;
+        margin-top: 25%;
+        justify-content: space-between; /* Распределяет блоки с равными отступами */
+        align-items: center; /* Вертикальное выравнивание (если требуется) */
+        padding: 0 20px; 
+    }
+    
+    #info-items{
+        margin-left: 20%;
+    }
+    
+    #qualitys img{
+        background-color: white;
+        border-radius: 50%;
+        padding: 7px;
+    }
+    
+    #qualitys h5{
+        color: white;
+        font-size: 15px;
+    }
+    
+    #qualitys h3{
+        font-size: 11px;
+        color: white;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    
+    #quality{
+        border-right: 1px solid rgb(165, 165, 165);  
+        margin-bottom: 5%;
+        margin-left: 100px;
+    }
+    
+    #qualitys img{
+        width: 50px;
+        height: 50px;
+    }
+    
+    #original{
+        right: 50px;
+        border-right: 1px solid rgb(165, 165, 165); 
+        position: relative;
+        margin-bottom: 5%; 
+    
+    }
+
+    #quality {
+        position: relative;
+        top: 15px;
+    }
+
+    #support {
+        position: relative;
+        top: 13px;
+    }
+    
+    #support{
+        position: relative;
+        margin-bottom: 5%;
+        right: 20px;
+        
+    }
+    
+    
+    #choosings{
+        text-align: center;
+    }
+    
+    #choosings hr{
+        color: white;
+    }
+    
+    #choosings h2{
+        color: white;
+        font-size: 20px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    
+    footer{
+        background-color: white;
+        height: 150px;
+        text-align: center;
+    }
+    
+    #social-network{
+        display: flex;
+    }
+
+    #social-network img{
+        width: 48px;
+        height: 48px;
+    }
+
+    #inst{
+        margin-left: 27.5%; 
+        margin-top: 5%;
+    }
+    
+    footer p{
+        margin-top: 10%;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    
+    #social-item{
+        margin-left: 5%;
+        margin-top: 5%;
+    }
+    
+}

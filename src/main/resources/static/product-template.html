@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - MotoSpirit</title>
+    <link rel="stylesheet" href="/css/product-style.css">
+</head>
+<body>
+    <header id="headers">
+        <a href="/" class="items" id="first-element">Главная</a>
+        <a href="/catalog" class="items">Каталог</a>
+        <a href="/sell" class="items">Получение и оплата</a>
+        <a href="/about" class="items">О компании</a>
+        <img src="/img/logo finish.webp" alt="MotoSpirit Logo">
+        <p>Время обработки заявок: пн-вс 11:00-21:00</p>
+        <button type="button" id="register-button">Войти</button>
+        <div id="users-infos"></div>
+    </header>
+    <main>
+        <div>
+            <div class="first">
+                <div id="product-first"></div>
+                <div id="product-second"></div>
+                <div id="product-third"></div>
+                <div id="product-fourth"></div>
+            </div>
+            <div class="second">
+                <div id="product-fifth"></div>
+                <div id="product-sixth"></div>
+                <div id="product-seventh"></div>
+                <div id="product-eighth"></div>
+            </div>
+        </div>
+
+        <div class="modal-overlay hidden">
+            <div class="modal">
+                <span class="close-modal">&times;</span>
+                <div class="modal-content">
+                    <h2 id="modal-title"></h2>
+                    <img id="modal-image" src="" alt="">
+                    <h3>Размер</h3>
+                    <div class="size">
+                        <button id="first-btn"><p>S</p></button>
+                        <button id="second-btn"><p>M</p></button>
+                        <button id="third-btn"><p>L</p></button>
+                        <button id="fourth-btn"><p>XL</p></button>
+                        <button id="fifth-btn"><p>XXL</p></button>
+                    </div>
+                    <p id="modal-description"></p>
+                    <h3 id="modal-price"></h3>
+                    <button id="add-to-cart-btn">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div id="social-network">
+            <a href="" id="inst"><img src="/img/inst.jpg" alt="Instagram"></a>
+            <a href="" id="tg"><img src="/img/telegram.webp" alt="Telegram"></a>
+            <a href="" id="vk"><img src="/img/vk.webp" alt="VK"></a>
+        </div>
+        <p>© MotoSpirit. All rights reserved</p>
+    </footer>
+</body>
+<script src="/js/product-script.js"></script>
+</html> 

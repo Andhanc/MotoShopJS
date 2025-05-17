@@ -1,0 +1,198 @@
+body{ 
+    margin: 0;
+    height: 100vh; 
+}  
+
+
+h1{
+    color: black;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 30px;
+    position: relative;
+    margin-top: 175px;
+    text-align: center;
+}
+
+h2{
+    background-color: black;    
+    color: white;               
+    width: 50px;                
+    height: 50px;              
+    display: flex;             
+    align-items: center;        
+    justify-content: center;    
+    border-radius: 50%;         
+    font-size: 20px;           
+    margin: 0;                  
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h3{
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 100;
+    position: relative;
+    bottom: 35px;
+}
+
+h4{
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    position: relative;
+    bottom: 25px;
+}
+
+
+#gm{
+    position: relative;
+    bottom: 15px;
+}
+
+.info{
+    margin-top: 10%;
+    display: flex;
+}
+
+
+header {
+    display: flex;
+    align-items: center; 
+    background-color: rgba(0, 0, 0); 
+    padding: 10px 20px;
+    color: white; 
+    height: 6vh;
+}
+
+#first-element{
+    margin-left: 30px;
+}
+
+header .items {
+    text-decoration: none;
+    color: white;
+    margin-right: 30px;
+    font-size: 17px;
+    font-family: Arial, Helvetica, sans-serif; 
+    transition: all 0.3s ease;
+}
+
+.items:hover {
+    color: #6a6a6a; /* Темно-серый цвет при наведении */
+    transform: scale(1.1); /* Легкое увеличение при наведении */
+}
+
+.items::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px; /* Расстояние от текста до подчеркивания */
+    left: 0;
+    background-color: #6a6a6a; /* Цвет подчеркивания */
+    transition: width 0.3s ease; /* Плавное появление */
+}
+
+.items:hover::after {
+    width: 100%; /* Полное подчеркивание при наведении */
+}
+
+
+header p {
+    color: white;
+    margin-right: 20px;
+    font-size: 17px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+#register-button {
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: white;
+    border: 2px white solid;
+    border-radius: 25px;
+    padding: 10px 30px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 3%;
+    transition: transform 0.2s ease, background-color 0.2s ease; 
+}
+
+#register-button:hover {
+    transform: scale(1.05);
+}
+
+
+
+header img {
+    margin-left: 10%;
+    margin-right: 10%;
+    position: relative;
+    top: 50px;
+}
+
+
+footer{
+    background-color: white;
+    height: 350px;
+    text-align: center;
+}
+
+#social-network{
+    display: flex;
+}
+
+footer p{
+    margin-top: 5%;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#social-item{
+    margin-left: 5%;
+    margin-top: 5%;
+}
+
+#first-items{
+    margin-left: 12%;
+    display: flex;
+}
+
+#first-items span{
+    position: relative;
+    left: 25px;
+}
+
+#second-items{
+    margin-left: 4%;
+    display: flex;
+}
+
+#second-items span{
+    position: relative;
+    left: 25px;
+}
+
+#thirds-items{
+    margin-left: 4%;
+    display: flex;
+}
+
+#thirds-items span{
+    position: relative;
+    left: 25px;
+}
+
+#fourth-items{
+    margin-left: 4%;
+    display: flex;
+}
+
+#fourth-items span{
+    position: relative;
+    left: 25px;
+}
+
+
+

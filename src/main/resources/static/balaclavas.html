@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Балаклавы - MotoSpirit</title>
+    <link rel="stylesheet" href="/css/trousersstyle.css">
+</head>
+<body>
+    <header id="headers">
+        <a href="/" class="items" id="first-element">Главная</a>
+        <a href="#" class="items">Каталог</a>
+        <a href="/sell" class="items">Получение и оплата</a>
+        <a href="/about" class="items">О компании</a>
+        <img src="/img/logo finish.webp" alt="MotoSpirit Logo">
+        <p>Время обработки заявок: пн-вс 11:00-21:00</p>
+        <button type="button" id="register-button">Войти</button>
+        <div id="users-infos"></div>
+    </header>
+    <main>
+        <div>
+            <div class="first">
+                <div id="product-first" class="product">
+                    <img src="/img/balaclavas1.jpg" alt="Балаклава 1">
+                    <h3>Балаклава 1</h3>
+                    <p>Описание балаклавы 1</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+                <div id="product-second" class="product">
+                    <img src="/img/balaclavas2.jpg" alt="Балаклава 2">
+                    <h3>Балаклава 2</h3>
+                    <p>Описание балаклавы 2</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+                <div id="product-third" class="product">
+                    <img src="/img/balaclavas3.jpg" alt="Балаклава 3">
+                    <h3>Балаклава 3</h3>
+                    <p>Описание балаклавы 3</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+                <div id="product-fourth" class="product">
+                    <img src="/img/balaclavas4.jpg" alt="Балаклава 4">
+                    <h3>Балаклава 4</h3>
+                    <p>Описание балаклавы 4</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+            </div>
+            <div class="second">
+                <div id="product-fifth" class="product">
+                    <img src="/img/balaclavas5.jpg" alt="Балаклава 5">
+                    <h3>Балаклава 5</h3>
+                    <p>Описание балаклавы 5</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+                <div id="product-sixth" class="product">
+                    <img src="/img/balaclavas6.jpg" alt="Балаклава 6">
+                    <h3>Балаклава 6</h3>
+                    <p>Описание балаклавы 6</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+                <div id="product-seventh" class="product">
+                    <img src="/img/balaclavas7.jpg" alt="Балаклава 7">
+                    <h3>Балаклава 7</h3>
+                    <p>Описание балаклавы 7</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+                <div id="product-eighth" class="product">
+                    <img src="/img/balaclavas8.jpg" alt="Балаклава 8">
+                    <h3>Балаклава 8</h3>
+                    <p>Описание балаклавы 8</p>
+                    <hr>
+                    <button class="quick-view-btn">Быстрый просмотр</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay">
+            <div class="modal">
+                <span class="close-modal">&times;</span>
+                <div class="modal-content">
+                    <h2 id="modal-title"></h2>
+                    <img id="modal-image" src="" alt="">
+                    <h3>Размер</h3>
+                    <div class="size">
+                        <button id="first-btn"><p>XS</p></button>
+                        <button id="second-btn"><p>S</p></button>
+                        <button id="third-btn"><p>M</p></button>
+                        <button id="fourth-btn"><p>L</p></button>
+                        <button id="fifth-btn"><p>XL</p></button>
+                    </div>
+                    <p id="modal-description"></p>
+                    <h3 id="modal-price"></h3>
+                    <button id="add-to-cart-btn">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div id="social-network">
+            <a href="" id="inst"><img src="/img/inst.jpg" alt="Instagram"></a>
+            <a href="" id="tg"><img src="/img/telegram.webp" alt="Telegram"></a>
+            <a href="" id="vk"><img src="/img/vk.webp" alt="VK"></a>
+        </div>
+        <p>© MotoSpirit. All rights reserved</p>
+    </footer>
+</body>
+<script src="/js/balaclavasscript.js"></script>
+<script>
+document.getElementById('register-button').onclick = function() {
+    window.location.href = '/login.html';
+}
+</script>
+</html>

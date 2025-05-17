@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка</title>
+    <style>
+        body { background: #222; color: #fff; font-family: Arial, sans-serif; }
+        .error-box { background: #fff; color: #222; margin: 100px auto; padding: 40px; border-radius: 10px; max-width: 500px; text-align: center; }
+        .code { font-size: 2em; color: #c00; }
+        .exception { margin-top: 20px; color: #555; }
+    </style>
+</head>
+<body>
+<div class="error-box">
+    <div class="code">Ошибка [[${statusCode}]]</div>
+    <div class="exception">[[${exception}]]</div>
+    <a href="/" style="display:inline-block;margin-top:20px;">На главную</a>
+</div>
+</body>
+</html> 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/aboutstyle.css">
+</head>
+<body>
+    <header id="headers">
+        <a href="/" class="items" id="first-element">Главная</a>
+        <a href="#" class="items">Каталог</a>
+        <a href="/sell.html" class="items">Получение и оплата</a>
+        <a href="/about.html" class="items">О компании</a>
+        <img src="/img/logo finish.webp" alt="" width="128px" height="128px">
+        <p>Время обработки заявок: пн-вс 11:00-21:00</p>
+        <div>
+            <span>Вы вошли как <b th:text="${#authentication.name}"></b></span>
+            <a th:href="@{/logout}">Выйти</a>
+        </div>
+        <div>
+            <a th:href="@{/login}" id="register-button">Войти</a>
+            <a th:href="@{/register}" id="register-button">Регистрация</a>
+        </div>
+        <div id="users-infos"></div>
+    </header>
+    <main>
+        <div id="info">
+            <img src="img/about.jpg" alt="" width="512px" height="512px">
+            <div>
+                <h1>About us</h1>
+                <h3>
+                    Welcome to our MotoSpirit motorcycle <br> 
+                    equipment store! We offer a wide range <br>
+                    of original and high-quality equipment <br> 
+                    from the manufacturer for motorcyclists: <br>
+                    jackets, trousers, gloves, protection, boots <br> 
+                    and much more. Our products are made <br>
+                    from high quality materials and meet the <br> 
+                    strictest safety standards. <br>
+                    <br>
+                    Here you will find equipment for both professional <br>
+                    racers and motorsports enthusiasts. We partner <br>
+                    with leading manufacturers to bring you the best <br>
+                    products at affordable prices. <br>
+                    <br>
+                    In addition, we have regular promotions and discounts. <br>
+                    Order now and provide yourself with reliable and <br>
+                    stylish motorcycle equipment! <br>
+                    <br>
+                    Feel like a dragon!!!
+                </h3>
+            </div>
+        </div>
+
+        <div id="infoo">
+            <h2>MotoSpirit</h2>
+            <h3>City Minsk, st. Central 44</h3>
+            <h3>Telephone: +375 (29) 180 33 72</h3>
+            <h3>Telephone: +375 (44) 180 33 72</h3>
+            <h3 style="margin-top: 5%;">Office: st. Nikolskaya 2-741, c.Moscow, 220059</h3>
+            <h3>Limited Liability Company "IFAAB" UNP 690671726</h3>
+            <h3 style="margin-top: 5%;">  In the Commercial Register from September 15, 2020</h3>
+        </div>
+    </main>
+    <footer>
+        <div id="social-network">
+            <a href="" style="margin-left: 39%; margin-top: 5%;"><img src="img/inst.jpg" alt="" width="64px" height="64px"></a>
+            <a href="" id="social-item"><img src="img/tg.jpg" alt="" width="64px" height="64px"></a>
+            <a href="" id="social-item"><img src="img/vk.webp" alt="" width="64px" height="64px"></a>
+        </div>
+        <p>© MotoSpirit. All rights reserved</p>
+    </footer>
+</body>
+<script src="aboutscript.js"></script>
+</html>
