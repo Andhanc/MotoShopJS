@@ -14,7 +14,7 @@
         <a href="/about" class="items">О компании</a>
         <img src="/img/logo finish.webp" alt="MotoSpirit Logo">
         <p>Время обработки заявок: пн-вс 11:00-21:00</p>
-        <button type="button" id="register-button">Войти</button>
+        <div th:replace="/fragments/auth.html :: auth-elements"></div>
         <div id="users-infos"></div>
     </header>
     <main>

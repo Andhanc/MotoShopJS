@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.removeItem('currentUser'); 
             loginButton.style.display = 'block';
             userInfoContainer.innerHTML = ''; 
-            alert('Вы успешно вышли из системы!');
+            console.log('Вы успешно вышли из системы!');
         });
     } else {
         console.log('Пользователь не авторизован');

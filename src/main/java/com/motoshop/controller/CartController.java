@@ -26,9 +26,10 @@ public class CartController {
     public ResponseEntity<Cart> addToCart(
             @PathVariable Long userId,
             @RequestParam Long productId,
-            @RequestParam Integer quantity) {
+            @RequestParam Integer quantity,
+            @RequestParam String category) {
         try {
-            Cart cart = cartService.addToCart(userId, productId, quantity);
+            Cart cart = cartService.addToCart(userId, productId, quantity, category);
             return ResponseEntity.ok(cart);
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().build();
@@ -54,6 +55,23 @@ public class CartController {
             @RequestParam Integer quantity) {
         try {
             Cart cart = cartService.updateCartItemQuantity(userId, productId, quantity);
+            return ResponseEntity.ok(cart);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    @PostMapping("/{userId}/remove")
+    public String removeFromCartForm(@PathVariable Long userId, @RequestParam Long productId, org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        cartService.removeFromCart(userId, productId);
+        redirectAttributes.addFlashAttribute("successMessage", "Товар удалён из корзины!");
+        return "redirect:/userpage";
+    }
+
+    @PostMapping("/{userId}/clear")
+    public ResponseEntity<Cart> clearCart(@PathVariable Long userId) {
+        try {
+            Cart cart = cartService.clearCart(userId);
             return ResponseEntity.ok(cart);
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().build();

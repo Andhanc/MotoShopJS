@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoSpirit - Получение и оплата</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header id="headers">
+        <div class="header-left">
+            <a href="/" class="items" id="first-element">Главная</a>
+            <a href="/#products-firts" class="items">Каталог</a>
+            <a href="/sell.html" class="items">Получение и оплата</a>
+            <a href="/about.html" class="items">О компании</a>
+        </div>
+        <div class="header-center">
+            <img th:src="@{/img/logo finish.webp}" alt="" id="logotype">
+        </div>
+        <div class="header-right">
+            <span class="worktime">Время обработки заявок: пн-вс 11:00-21:00</span>
+            <div th:replace="fragments/auth :: auth-elements"></div>
+        </div>
+    </header>
+    <main>
+        <div class="delivery-content">
+            <h1>Способы получения и оплаты</h1>
+            <div class="delivery-methods">
+                <h2>Доставка</h2>
+                <ul>
+                    <li>Курьерская доставка по Москве</li>
+                    <li>Доставка по России (СДЭК, Почта России)</li>
+                    <li>Самовывоз из нашего магазина</li>
+                </ul>
+            </div>
+            <div class="payment-methods">
+                <h2>Оплата</h2>
+                <ul>
+                    <li>Наличными при получении</li>
+                    <li>Банковской картой онлайн</li>
+                    <li>Безналичный расчет для юридических лиц</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div id="social-network">
+            <a href="" id="inst"><img th:src="@{/img/inst.jpg}" alt=""></a>
+            <a href="" id="tg"><img th:src="@{/img/tg.jpg}" alt="" ></a>
+            <a href="" id="vk"><img th:src="@{/img/vk.webp}" alt="" ></a>
+        </div>
+        <p>© MotoSpirit. All rights reserved</p>
+    </footer>
+</body>
+</html> 

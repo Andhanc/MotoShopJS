@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+    <main id="main-holder">
+        <h1 id="login-header">Регистрация</h1>
+        
+        <div th:if="${param.error}" id="login-error-msg-holder">
+            <p id="login-error-msg">Ошибка при регистрации</p>
+        </div>
+        
+        <form th:action="@{/register}" method="post" id="login-form">
+            <input type="email" name="email" id="email-field" class="login-form-field" placeholder="Email" required>
+            <input type="text" name="name" id="name-field" class="login-form-field" placeholder="Имя" required>
+            <input type="password" name="password" id="password-field" class="login-form-field" placeholder="Пароль" required>
+            <input type="password" name="repeatpassword" id="repeatpassword-field" class="login-form-field" placeholder="Повторите пароль" required>
+            <button type="submit" id="login-form-submit">Зарегистрироваться</button>
+            <a th:href="@{/login}" id="register-button">Вернуться к входу</a>
+        </form>
+    </main>
+    <script th:src="@{/js/jsrgt.js}"></script>
+</body>
+</html> 

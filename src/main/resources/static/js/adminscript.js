@@ -156,7 +156,7 @@ function approveItem(item, orderIndex, itemIndex) {
     localStorage.setItem('approvedItems', JSON.stringify(approvedItems)); 
     const itemCard = document.getElementsByClassName('item-info')[itemIndex];
     itemCard.style.display = 'none'; 
-    alert('Товар одобрен!');
+    console.log('Товар одобрен!');
 }
 
 displayUsers(users);

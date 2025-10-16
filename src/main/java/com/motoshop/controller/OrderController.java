@@ -15,14 +15,17 @@ public class OrderController {
     private OrderService orderService;
 
     @PostMapping
-    public ResponseEntity<Order> createOrder(
-            @RequestParam Long userId,
-            @RequestBody List<OrderItem> items,
-            @RequestParam String shippingAddress,
-            @RequestParam String paymentMethod) {
+    public ResponseEntity<Void> createOrder(@RequestBody OrderRequest orderRequest) {
         try {
-            Order order = orderService.createOrder(userId, items, shippingAddress, paymentMethod);
-            return ResponseEntity.ok(order);
+            orderService.createOrder(
+                orderRequest.getUserId(),
+                orderRequest.getItems(),
+                orderRequest.getFio(),
+                orderRequest.getPhone(),
+                orderRequest.getCity(),
+                orderRequest.getTotalAmount()
+            );
+            return ResponseEntity.ok().build();
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().build();
         }
@@ -58,5 +61,27 @@ public class OrderController {
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().build();
         }
+    }
+
+    // DTO для заказа
+    public static class OrderRequest {
+        private Long userId;
+        private String fio;
+        private String phone;
+        private String city;
+        private Double totalAmount;
+        private java.util.List<OrderItem> items;
+        public Long getUserId() { return userId; }
+        public void setUserId(Long userId) { this.userId = userId; }
+        public String getFio() { return fio; }
+        public void setFio(String fio) { this.fio = fio; }
+        public String getPhone() { return phone; }
+        public void setPhone(String phone) { this.phone = phone; }
+        public String getCity() { return city; }
+        public void setCity(String city) { this.city = city; }
+        public Double getTotalAmount() { return totalAmount; }
+        public void setTotalAmount(Double totalAmount) { this.totalAmount = totalAmount; }
+        public java.util.List<OrderItem> getItems() { return items; }
+        public void setItems(java.util.List<OrderItem> items) { this.items = items; }
     }
 } 

@@ -14,73 +14,24 @@
         <a href="/about" class="items">О компании</a>
         <img src="/img/logo finish.webp" alt="MotoSpirit Logo">
         <p>Время обработки заявок: пн-вс 11:00-21:00</p>
-        <button type="button" id="register-button">Войти</button>
+        <div th:replace="/fragments/auth.html :: auth-elements"></div>
         <div id="users-infos"></div>
     </header>
     <main>
         <div>
             <div class="first">
-                <div id="product-first" class="product">
-                    <img src="/img/shoe1.jpg" alt="Обувь 1">
-                    <h3>Обувь 1</h3>
-                    <p>Описание обуви 1</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
-                <div id="product-second" class="product">
-                    <img src="/img/shoe2.jpg" alt="Обувь 2">
-                    <h3>Обувь 2</h3>
-                    <p>Описание обуви 2</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
-                <div id="product-third" class="product">
-                    <img src="/img/shoe3.jpg" alt="Обувь 3">
-                    <h3>Обувь 3</h3>
-                    <p>Описание обуви 3</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
-                <div id="product-fourth" class="product">
-                    <img src="/img/shoe4.jpg" alt="Обувь 4">
-                    <h3>Обувь 4</h3>
-                    <p>Описание обуви 4</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
+                <div id="product-first"></div>
+                <div id="product-second"></div>
+                <div id="product-third"></div>
+                <div id="product-fourth"></div>
             </div>
             <div class="second">
-                <div id="product-fifth" class="product">
-                    <img src="/img/shoe5.jpg" alt="Обувь 5">
-                    <h3>Обувь 5</h3>
-                    <p>Описание обуви 5</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
-                <div id="product-sixth" class="product">
-                    <img src="/img/shoe6.jpg" alt="Обувь 6">
-                    <h3>Обувь 6</h3>
-                    <p>Описание обуви 6</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
-                <div id="product-seventh" class="product">
-                    <img src="/img/shoe7.jpg" alt="Обувь 7">
-                    <h3>Обувь 7</h3>
-                    <p>Описание обуви 7</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
-                <div id="product-eighth" class="product">
-                    <img src="/img/shoe8.jpg" alt="Обувь 8">
-                    <h3>Обувь 8</h3>
-                    <p>Описание обуви 8</p>
-                    <hr>
-                    <button class="quick-view-btn">Быстрый просмотр</button>
-                </div>
+                <div id="product-fifth"></div>
+                <div id="product-sixth"></div>
+                <div id="product-seventh"></div>
+                <div id="product-eighth"></div>
             </div>
         </div>
-
         <div class="modal-overlay">
             <div class="modal">
                 <span class="close-modal">&times;</span>
@@ -89,11 +40,11 @@
                     <img id="modal-image" src="" alt="">
                     <h3>Размер</h3>
                     <div class="size">
-                        <button id="first-btn"><p>XS</p></button>
-                        <button id="second-btn"><p>S</p></button>
-                        <button id="third-btn"><p>M</p></button>
-                        <button id="fourth-btn"><p>L</p></button>
-                        <button id="fifth-btn"><p>XL</p></button>
+                        <button id="first-btn"><p>38</p></button>
+                        <button id="second-btn"><p>39</p></button>
+                        <button id="third-btn"><p>40</p></button>
+                        <button id="fourth-btn"><p>41</p></button>
+                        <button id="fifth-btn"><p>42</p></button>
                     </div>
                     <p id="modal-description"></p>
                     <h3 id="modal-price"></h3>

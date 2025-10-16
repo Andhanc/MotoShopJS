@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "brand": "Alpinestars",
+    "model": "Celer V2",
+    "price": 24990.0,
+    "size": "M"
+  },
+  {
+    "id": 2,
+    "brand": "Dainese",
+    "model": "New Drake Air",
+    "price": 27990.0,
+    "size": "L"
+  },
+  {
+    "id": 3,
+    "brand": "Rev'it",
+    "model": "Tornado 3",
+    "price": 22990.0,
+    "size": "S"
+  },
+  {
+    "id": 4,
+    "brand": "RST",
+    "model": "Traction Evo 4",
+    "price": 19990.0,
+    "size": "XL"
+  }
+] 

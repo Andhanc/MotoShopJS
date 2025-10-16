@@ -305,27 +305,27 @@ body{
     
     
     .quick-view-btn {
+        display: none;
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        display: block;
-        opacity: 0; 
-        visibility: hidden; 
-        transition: opacity 0.3s ease, visibility 0.3s ease; 
-        padding: 10px 20px;
         background-color: rgba(0, 0, 0, 0.75);
         color: #fff;
         border: none;
-        cursor: pointer;
         border-radius: 5px;
+        padding: 10px 20px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: opacity 0.3s, background 0.2s;
+        opacity: 1;
+        font-weight: 400;
+        z-index: 2;
     }
     
     .product:hover .quick-view-btn {
-        opacity: 1; 
-        visibility: visible; 
+        display: block;
     }
-    
     
     .modal-overlay {
         position: fixed;
@@ -424,6 +424,76 @@ body{
     
     .size{
         display: flex;
+    }
+
+    .products-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+        margin: 40px auto;
+        max-width: 1200px;
+        background: #fff;
+        padding: 40px;
+        border-radius: 8px;
+    }
+
+    .product-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 18px 18px 32px 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        transition: box-shadow 0.2s;
+    }
+
+    .product-card img {
+        max-width: 180px;
+        max-height: 140px;
+        margin-bottom: 16px;
+    }
+
+    .product-title {
+        font-size: 1.1em;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    .product-price {
+        font-size: 1.3em;
+        font-weight: bold;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    .product-card hr {
+        width: 100%;
+        margin: 8px 0 0 0;
+        border: none;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .quick-view-btn {
+        display: none;
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ff2e2e;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 8px 18px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .product-card:hover .quick-view-btn {
+        display: block;
     }
 
 

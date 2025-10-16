@@ -1,0 +1,66 @@
+[
+    {
+        "id": 1,
+        "brand": "Shoei",
+        "model": "NXR2",
+        "price": 29990.0,
+        "size": "M",
+        "image": "helmet.jpg"
+    },
+    {
+        "id": 2,
+        "brand": "Arai",
+        "model": "RX-7V",
+        "price": 34990.0,
+        "size": "L",
+        "image": "helmet.jpg"
+    },
+    {
+        "id": 3,
+        "brand": "AGV",
+        "model": "Pista GP RR",
+        "price": 39990.0,
+        "size": "M",
+        "image": "helmet.jpg"
+    },
+    {
+        "id": 4,
+        "brand": "HJC",
+        "model": "RPHA 11 Pro",
+        "price": 24990.0,
+        "size": "S",
+        "image": "helmet.jpg"
+    },
+    {
+        "id": 5,
+        "brand": "Shoei",
+        "model": "GT-Air II",
+        "price": 32990.0,
+        "size": "L",
+        "image": "helmet.jpg"
+    },
+    {
+        "id": 6,
+        "brand": "Arai",
+        "model": "Quantic",
+        "price": 27990.0,
+        "size": "M",
+        "image": "helmet.jpg"
+    },
+    {
+        "id": 7,
+        "brand": "AGV",
+        "model": "K6",
+        "price": 19990.0,
+        "size": "S",
+        "image": "helmet.jpg"
+    },
+    {
+        "id": 8,
+        "brand": "HJC",
+        "model": "i70",
+        "price": 15990.0,
+        "size": "L",
+        "image": "helmet.jpg"
+    }
+] 

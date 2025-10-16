@@ -68,14 +68,115 @@ h5{
     margin-top: 10%;
 }
 
-
-header {
+/* --- СТИЛИ ДЛЯ ЧЕРНОЙ ШАПКИ --- */
+#headers, header {
     display: flex;
-    align-items: center; 
-    background-color: rgba(0, 0, 0, 0.6); 
+    align-items: center;
+    background-color: #000 !important;
+    color: #fff !important;
     padding: 10px 20px;
-    color: white; 
-    height: 6vh;
+    height: 120px;
+    justify-content: space-between;
+    box-shadow: none;
+}
+
+.header-left, .header-center, .header-right {
+    display: flex;
+    align-items: center;
+}
+
+.header-left {
+    flex: 1;
+    gap: 40px;
+}
+
+.header-center {
+    flex: 0 0 180px;
+    justify-content: center;
+}
+
+.header-right {
+    flex: 1;
+    justify-content: flex-end;
+    gap: 30px;
+}
+
+#logotype {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.worktime {
+    margin-right: 30px;
+    font-size: 18px;
+    color: #fff !important;
+}
+
+.user-block, .auth-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-icon {
+    font-size: 28px;
+    margin-right: 5px;
+    color: #fff !important;
+}
+
+.auth-button {
+    background: none;
+    border: 1px solid #fff;
+    color: #fff !important;
+    padding: 7px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-left: 5px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.auth-button:hover {
+    background: #fff;
+    color: #000 !important;
+}
+
+.header-left .items, .items {
+    text-decoration: none;
+    color: #fff !important;
+    margin-right: 30px;
+    font-size: 17px;
+    font-family: Arial, Helvetica, sans-serif; 
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.header-left .items:hover, .items:hover {
+    color: #6a6a6a !important;
+    transform: scale(1.1);
+}
+
+.header-left .items::after, .items::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #6a6a6a;
+    transition: width 0.3s ease;
+}
+
+.header-left .items:hover::after, .items:hover::after {
+    width: 100%;
+}
+
+/* Убираю лишние стили, которые могли перекрывать */
+header, #headers {
+    background: #000 !important;
+    color: #fff !important;
+    box-shadow: none !important;
 }
 
 #headers #logotype{
@@ -86,36 +187,6 @@ header {
 #first-element{
     margin-left: 20px;
 }
-
-header .items {
-    text-decoration: none;
-    color: white;
-    margin-right: 39px;
-    font-size: 17px;
-    font-family: Arial, Helvetica, sans-serif; 
-    transition: all 0.3s ease;
-}
-
-.items:hover {
-    color: #6a6a6a; 
-    transform: scale(1.1); 
-}
-
-.items::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -2px; 
-    left: 0;
-    background-color: #6a6a6a; 
-    transition: width 0.3s ease;
-}
-
-.items:hover::after {
-    width: 100%; 
-}
-
 
 header p {
     color: white;
@@ -923,4 +994,149 @@ footer p{
         margin-top: 5%;
     }
     
+}
+
+.auth-button {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.auth-button:hover {
+    background-color: #0056b3;
+}
+
+#headers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#headers .items {
+    text-decoration: none;
+    color: #333;
+    margin: 0 1rem;
+}
+
+#headers .items:hover {
+    color: #007bff;
+}
+
+#logotype {
+    height: 50px;
+    margin: 0 1rem;
+}
+
+/* Стили для форм авторизации и регистрации */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 15px;
+    color: #666;
+}
+
+.auth-links a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.user-icon-link {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.user-icon-link:hover {
+    opacity: 0.8;
 }

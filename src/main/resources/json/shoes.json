@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "brand": "Alpinestars",
+    "model": "SMX-6 V2",
+    "price": 15990.0,
+    "size": "42"
+  },
+  {
+    "id": 2,
+    "brand": "Dainese",
+    "model": "Torque 3 Out",
+    "price": 18990.0,
+    "size": "43"
+  },
+  {
+    "id": 3,
+    "brand": "TCX",
+    "model": "X-Blend",
+    "price": 12990.0,
+    "size": "41"
+  },
+  {
+    "id": 4,
+    "brand": "Sidi",
+    "model": "Cobra 2",
+    "price": 14990.0,
+    "size": "44"
+  }
+] 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,57 +14,38 @@
         <a href="/about" class="items">О компании</a>
         <img src="/img/logo finish.webp" alt="MotoSpirit Logo">
         <p>Время обработки заявок: пн-вс 11:00-21:00</p>
-        <button type="button" id="register-button">Войти</button>
+        <div th:replace="/fragments/auth.html :: auth-elements"></div>
         <div id="users-infos"></div>
     </header>
     <main>
         <div>
             <div class="first">
-                <div id="product-first">
-                </div>
-                <div id="product-second">
-                </div>
-                <div id="product-third">
-                </div>
-                <div id="product-fourth">
-                </div>
+                <div id="product-first"></div>
+                <div id="product-second"></div>
+                <div id="product-third"></div>
+                <div id="product-fourth"></div>
             </div>
             <div class="second">
-                <div id="product-fifth">            
-                </div>
-                <div id="product-sixth">
-                </div>
-                <div id="product-seventh">
-                </div>
-                <div id="product-eighth">
-                </div>
+                <div id="product-fifth"></div>
+                <div id="product-sixth"></div>
+                <div id="product-seventh"></div>
+                <div id="product-eighth"></div>
             </div>
         </div>
-
-        <div class="modal-overlay hidden">
+        <div class="modal-overlay">
             <div class="modal">
                 <span class="close-modal">&times;</span>
                 <div class="modal-content">
                     <h2 id="modal-title"></h2>
                     <img id="modal-image" src="" alt="">
-                   <h3>Размер</h3>
-                   <div class="size">       
-                    <button id="first-btn">
-                        <p>S</p>
-                    </button>
-                    <button id="second-btn" style="margin-left: 2%;">
-                        <p>M</p>
-                    </button>
-                    <button id="third-btn" style="margin-left: 2%;">
-                        <p>L</p>
-                    </button>
-                    <button id="fourth-btn" style="margin-left: 2%;">
-                        <p>XL</p>
-                    </button>
-                    <button id="fifth-btn" style="margin-left: 2%;">
-                        <p>XXL</p>
-                    </button>
-                </div>
+                    <h3>Размер</h3>
+                    <div class="size">
+                        <button id="first-btn"><p>46</p></button>
+                        <button id="second-btn"><p>48</p></button>
+                        <button id="third-btn"><p>50</p></button>
+                        <button id="fourth-btn"><p>52</p></button>
+                        <button id="fifth-btn"><p>54</p></button>
+                    </div>
                     <p id="modal-description"></p>
                     <h3 id="modal-price"></h3>
                     <button id="add-to-cart-btn">В корзину</button>

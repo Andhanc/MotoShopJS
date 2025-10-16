@@ -69,13 +69,13 @@ function addToCart(productId) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            alert('Товар добавлен в корзину');
+            console.log('Товар добавлен в корзину');
         } else {
-            alert('Ошибка при добавлении товара в корзину');
+            console.log('Ошибка при добавлении товара в корзину');
         }
     })
     .catch(error => {
         console.error('Ошибка:', error);
-        alert('Произошла ошибка при добавлении товара в корзину');
+        console.log('Произошла ошибка при добавлении товара в корзину');
     });
 } 

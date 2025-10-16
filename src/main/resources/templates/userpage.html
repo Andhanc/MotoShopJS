@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoSpirit - Личный кабинет</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/userstyle.css}">
+    <style>
+        body {
+            min-height: 100vh;
+            background: url('/img/fon.jpg') center/cover no-repeat fixed;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 0;
+        }
+        .profile-wrapper {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        .profile-card {
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            padding: 48px 48px 40px 48px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            min-width: 340px;
+            max-width: 800px;
+            width: 100%;
+            gap: 40px;
+        }
+        .profile-avatar img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid #e0e0e0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            background: #f6f6f6;
+        }
+        .profile-info {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+        .profile-info h3 {
+            margin: 0 0 8px 0;
+            font-size: 32px;
+            color: #222;
+            font-weight: 700;
+            word-break: break-all;
+        }
+        .profile-info .profile-email {
+            color: #666;
+            font-size: 20px;
+            margin-bottom: 0;
+            word-break: break-all;
+        }
+        footer {
+            background: rgba(0,0,0,0.85);
+            padding: 38px 0 18px 0;
+            text-align: center;
+            margin-top: 0;
+        }
+        #social-network {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            margin-bottom: 18px;
+        }
+        #social-network img {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+            transition: transform 0.18s;
+        }
+        #social-network img:hover {
+            transform: scale(1.13);
+        }
+        footer p {
+            color: #fff;
+            font-size: 16px;
+            opacity: 0.85;
+            margin: 0;
+        }
+        @media (max-width: 900px) {
+            .profile-card {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+                padding: 32px 8px;
+                min-width: unset;
+                max-width: 98vw;
+            }
+            .profile-info {
+                text-align: center;
+                align-items: center;
+            }
+            .profile-info h3 { font-size: 22px; }
+            .profile-info .profile-email { font-size: 15px; }
+        }
+        .footer-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #social-network {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            margin-bottom: 18px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header id="headers">
+        <div class="header-left">
+            <a href="/" class="items" id="first-element">Главная</a>
+            <a href="#products-firts" class="items">Каталог</a>
+            <a href="/sell.html" class="items">Получение и оплата</a>
+            <a href="/about.html" class="items">О компании</a>
+        </div>
+        <div class="header-center">
+            <img th:src="@{/img/logo finish.webp}" alt="" id="logotype">
+        </div>
+        <div class="header-right">
+            <span class="worktime">Время обработки заявок: пн-вс 11:00-21:00</span>
+            <div th:replace="fragments/auth :: auth-elements"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="profile-wrapper">
+          <div class="profile-card">
+            <div style="display: flex; align-items: center; gap: 32px;">
+              <div class="profile-avatar" style="display: flex; flex-direction: column; align-items: center;">
+                <img th:src="@{/img/userbig.png}" alt="avatar">
+                <div class="profile-email" th:text="${user.email}" style="font-size: 15px; margin-top: 10px; text-align: center; color: #555;">email</div>
+              </div>
+         <!--      <div class="profile-info">
+                <h3 th:text="${user.username}">Имя пользователя</h3>
+              </div> -->
+            </div>
+            <div style="width: 100%; margin-top: 32px;">
+              <div th:if="${cart != null}">
+                <h4>Количество товаров в корзине: <span th:text="${#lists.size(cart.cartItems)}">0</span></h4>
+                <button id="clear-cart-btn" style="margin-bottom: 16px; background: #b71c1c; color: #fff; border: none; border-radius: 6px; padding: 6px 18px; cursor: pointer;">Очистить корзину</button>
+                <div th:if="${#lists.size(cartItems) > 0}">
+                  <div th:each="item : ${cartItems}" class="cart-item-block" style="display: flex; align-items: center; gap: 18px; margin-bottom: 24px; border: 1px solid #aaa; border-radius: 12px; padding: 18px; max-width: 520px;">
+                    <div style="flex: 1;">
+                      <div><b th:text="${item.category}">Категория</b></div>
+                      <div>Бренд: <span th:text="${item.brand}">Бренд</span></div>
+                      <div>Модель: <span th:text="${item.model}">Модель</span></div>
+                      <div>Размер: <span th:text="${item.size}">Размер</span></div>
+                      <div>Цена: <span th:text="${item.price}">0</span> руб.</div>
+                      <div>Количество: <span th:text="${item.quantity}">1</span></div>
+                    </div>
+                    <button class="remove-from-cart-btn" th:attr="data-product-id=${item.productId}" style="background: #b71c1c; color: #fff; border: none; border-radius: 6px; padding: 6px 18px; cursor: pointer; margin-top: 8px;">Удалить</button>
+                  </div>
+                  <div style="margin-top: 24px; text-align: right;">
+                    <h3>Итого: <span id="cart-total" th:text="${cart.totalAmount}">0</span> руб.</h3>
+                  </div>
+                  <div style="text-align: right; margin-top: 16px;">
+                    <button id="order-btn" style="background: #d32f2f; color: #fff; border: none; border-radius: 8px; padding: 10px 32px; font-size: 18px; cursor: pointer;">Оформить заказ</button>
+                  </div>
+                </div>
+                <div th:if="${#lists.size(cartItems) == 0}">
+                  <p>Ваша корзина пуста.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно оформления заказа -->
+    <div id="order-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.45); z-index:1000; justify-content:center; align-items:center;">
+      <div style="background:#fff; border-radius:16px; padding:40px 32px; min-width:340px; max-width:95vw; box-shadow:0 8px 32px rgba(0,0,0,0.18); position:relative;">
+        <h2 style="text-align:center; margin-bottom:24px;">Заполните форму</h2>
+        <form id="order-form">
+          <input type="text" id="order-fio" placeholder="ФИО" required style="width:100%;margin-bottom:12px;padding:8px 12px;font-size:16px;border-radius:6px;border:1px solid #aaa;">
+          <input type="text" id="order-phone" placeholder="Номер телефона" required style="width:100%;margin-bottom:12px;padding:8px 12px;font-size:16px;border-radius:6px;border:1px solid #aaa;">
+          <input type="text" id="order-city" placeholder="Город" required style="width:100%;margin-bottom:18px;padding:8px 12px;font-size:16px;border-radius:6px;border:1px solid #aaa;">
+          <div style="font-size:20px; text-align:center; margin-bottom:18px;">Общая сумма: <span id="order-total"></span> ₽</div>
+          <button type="submit" style="width:100%;background:#d32f2f;color:#fff;border:none;border-radius:8px;padding:12px 0;font-size:18px;cursor:pointer;">Отправить</button>
+        </form>
+        <button id="order-modal-close" style="position:absolute;top:12px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;">×</button>
+      </div>
+    </div>
+    <!-- Alert -->
+    <div id="order-alert" style="display:none;position:fixed;top:30px;left:50%;transform:translateX(-50%);background:#43a047;color:#fff;padding:18px 32px;border-radius:8px;z-index:2000;font-size:20px;box-shadow:0 2px 12px rgba(0,0,0,0.18);">Ваш заказ находится в обработке, мы с вами свяжемся!</div>
+
+    <footer>
+      <div class="footer-center">
+        <div id="social-network">
+            <a href="" id="inst"><img th:src="@{/img/inst.jpg}" alt="Instagram"></a>
+            <a href="" id="tg"><img th:src="@{/img/tg.jpg}" alt="Telegram"></a>
+            <a href="" id="vk"><img th:src="@{/img/vk.webp}" alt="VK"></a>
+        </div>
+        <p>© MotoSpirit. All rights reserved</p>
+      </div>
+    </footer>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        localStorage.setItem('currentUser', JSON.stringify({
+            id: /*[[${user.id}]]*/ 0,
+            email: '/*[[${user.email}]]*/'
+        }));
+        // Сохраняем cartItems в localStorage для заказа
+        const cartItems = /*[[${cartItems}]]*/ [];
+        localStorage.setItem('last_user_cart', JSON.stringify(cartItems));
+        /*]]>*/
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Открытие модального окна
+        const orderBtn = document.getElementById('order-btn');
+        const orderModal = document.getElementById('order-modal');
+        const orderModalClose = document.getElementById('order-modal-close');
+        const orderForm = document.getElementById('order-form');
+        const orderTotal = document.getElementById('order-total');
+        const orderAlert = document.getElementById('order-alert');
+        const cartTotal = document.getElementById('cart-total');
+
+        if (orderBtn) {
+            orderBtn.addEventListener('click', function() {
+                // Получаем сумму из корзины
+                const total = cartTotal ? cartTotal.textContent : '0';
+                orderTotal.textContent = total;
+                orderModal.style.display = 'flex';
+            });
+        }
+        if (orderModalClose) {
+            orderModalClose.addEventListener('click', function() {
+                orderModal.style.display = 'none';
+            });
+        }
+        // Отправка заказа
+        if (orderForm) {
+            orderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const fio = document.getElementById('order-fio').value;
+                const phone = document.getElementById('order-phone').value;
+                const city = document.getElementById('order-city').value;
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                // Берём товары из last_user_cart
+                const items = JSON.parse(localStorage.getItem('last_user_cart') || '[]');
+                const totalAmount = orderTotal.textContent;
+                // Сохраняем заказ в LocalStorage
+                const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                orders.push({
+                    userId: user.id,
+                    email: user.email,
+                    fio: fio,
+                    phone: phone,
+                    city: city,
+                    items: items,
+                    totalAmount: totalAmount,
+                    date: new Date().toLocaleString()
+                });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                orderModal.style.display = 'none';
+                // Показываем alert
+                orderAlert.style.display = 'block';
+                setTimeout(() => { orderAlert.style.display = 'none'; }, 3500);
+                // Очищаем корзину визуально
+                document.querySelectorAll('.cart-item-block').forEach(e => e.remove());
+                // Можно отправить запрос на очистку корзины на сервере (если нужно)
+                fetch(`/api/cart/${user.id}/clear`, { method: 'POST' });
+            });
+        }
+        // Удаление одного товара
+        document.querySelectorAll('.remove-from-cart-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const productId = btn.getAttribute('data-product-id');
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                if (!user) return;
+                fetch(`/api/cart/${user.id}/remove`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `productId=${productId}`
+                })
+                .then(res => {
+                    if (res.ok) {
+                        btn.closest('.cart-item-block').remove();
+                    }
+                });
+            });
+        });
+        // Очистка всей корзины
+        const clearBtn = document.getElementById('clear-cart-btn');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function() {
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                if (!user) return;
+                fetch(`/api/cart/${user.id}/clear`, { method: 'POST' })
+                .then(res => {
+                    if (res.ok) {
+                        document.querySelectorAll('.cart-item-block').forEach(e => e.remove());
+                    }
+                });
+            });
+        }
+    });
+    </script>
+</body>
+</html> 

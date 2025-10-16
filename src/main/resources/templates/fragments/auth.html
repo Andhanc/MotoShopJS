@@ -1,0 +1,15 @@
+<div th:fragment="auth-elements" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <div sec:authorize="isAuthenticated()" class="user-block">
+        <a th:href="@{/userpage}" class="user-icon-link">
+            <span class="user-icon">👤</span>
+        </a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit" class="auth-button" style="background:none;border:none;color:#007bff;cursor:pointer;">Выйти</button>
+        </form>
+    </div>
+    <div sec:authorize="!isAuthenticated()" class="auth-block">
+        <a th:href="@{/login}" class="auth-button">Войти</a>
+        <a th:href="@{/register}" class="auth-button">Регистрация</a>
+    </div>
+</div> 

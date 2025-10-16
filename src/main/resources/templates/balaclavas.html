@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Балаклавы - MotoSpirit</title>
+    <link rel="stylesheet" href="/css/trousersstyle.css">
+</head>
+<body>
+    <header id="headers">
+        <a href="/" class="items" id="first-element">Главная</a>
+        <a href="#" class="items">Каталог</a>
+        <a href="/sell" class="items">Получение и оплата</a>
+        <a href="/about" class="items">О компании</a>
+        <img src="/img/logo finish.webp" alt="MotoSpirit Logo">
+        <p>Время обработки заявок: пн-вс 11:00-21:00</p>
+        <div th:replace="fragments/auth.html :: auth-elements"></div>
+    </header>
+    <main>
+        <div class="products-list" id="products-list"></div>
+        <div class="modal-overlay">
+            <div class="modal">
+                <span class="close-modal">&times;</span>
+                <div class="modal-content">
+                    <h2 id="modal-title"></h2>
+                    <img id="modal-image" src="" alt="">
+                    <h3>Размер</h3>
+                    <div class="size">
+                        <button id="first-btn"><p>S</p></button>
+                        <button id="second-btn"><p>M</p></button>
+                        <button id="third-btn"><p>L</p></button>
+                        <button id="fourth-btn"><p>XL</p></button>
+                        <button id="fifth-btn"><p>XXL</p></button>
+                    </div>
+                    <p id="modal-description"></p>
+                    <h3 id="modal-price"></h3>
+                    <button id="add-to-cart-btn">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div id="social-network">
+            <a href="" id="inst"><img src="/img/inst.jpg" alt="Instagram"></a>
+            <a href="" id="tg"><img src="/img/telegram.webp" alt="Telegram"></a>
+            <a href="" id="vk"><img src="/img/vk.webp" alt="VK"></a>
+        </div>
+        <p>© MotoSpirit. All rights reserved</p>
+    </footer>
+<script src="/js/balaclavasscript.js"></script>
+</body>
+</html> 

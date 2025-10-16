@@ -1,23 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MotoSpirit - Главная</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
 </head>
 <body>
     <header id="headers">
-        <a href="/" class="items" id="first-element">Главная</a>
-        <a href="#products-firts" class="items">Каталог</a>
-        <a href="/sell.html" class="items">Получение и оплата</a>
-        <a href="/about.html" class="items">О компании</a>
-        <img src="/img/logo finish.webp" alt="" id="logotype">
-        <p>Время обработки заявок: пн-вс 11:00-21:00</p>
-        <button type="button" id="register-button">Войти</button>
-        <div id="users-infos"></div>
+        <div class="header-left">
+            <a href="/" class="items" id="first-element">Главная</a>
+            <a href="#products-firts" class="items">Каталог</a>
+            <a href="/sell.html" class="items">Получение и оплата</a>
+            <a href="/about.html" class="items">О компании</a>
+        </div>
+        <div class="header-center">
+            <img th:src="@{/img/logo finish.webp}" alt="" id="logotype">
+        </div>
+        <div class="header-right">
+            <span class="worktime">Время обработки заявок: пн-вс 11:00-21:00</span>
+            <div th:replace="fragments/auth :: auth-elements"></div>
+        </div>
     </header>
     <main>
         <div class="info">
@@ -31,64 +36,64 @@
         <div id="products-firts">
             <a href="/helmet" id="first-items" data-product-id="helmet">
                 <h4>ШЛЕМЫ</h4>
-                <img src="/img/helmet.jpg" alt="">
+                <img th:src="@{/img/helmet.jpg}" alt="">
             </a>
             <a href="/jacket" id="first-items" data-product-id="jacket">
                 <h4>КУРТКИ</h4>
-                <img src="/img/jacket.jpg" alt="">
+                <img th:src="@{/img/jacket.jpg}" alt="">
             </a>
             <a href="/gloves" id="first-items" data-product-id="gloves">
                 <h4>ПЕРЧАТКИ</h4>
-                <img src="/img/gloves.png" alt="">
+                <img th:src="@{/img/gloves.png}" alt="">
             </a>
         </div>
          <div id="products-second">
             <a href="/trousers" id="second-items" data-product-id="trousers">
                 <h5>ШТАНЫ</h5>
-                <img src="/img/trousers.jpg" alt="" id="trsrs">
+                <img th:src="@{/img/trousers.jpg}" alt="" id="trsrs">
             </a>
             <a href="/overalls" id="second-items" data-product-id="overalls">
                 <h5>КОСТЮМЫ</h5>
-                <img src="/img/overalls.jpg" alt="" id="ovrls">
+                <img th:src="@{/img/overalls.jpg}" alt="" id="ovrls">
             </a>
             <a href="/shoe" id="second-items" data-product-id="shoe">
                 <h5>ОБУВЬ</h5>
-                <img src="/img/shoes.jpg" alt="" id="shoes">
+                <img th:src="@{/img/shoes.jpg}" alt="" id="shoes">
             </a>
             <a href="/balaclavas" id="second-items" data-product-id="balaclavas">
                 <h5>БАЛАКЛАВЫ</h5>
-                <img src="/img/balaclavas.jpg" alt="" id="balcl">
+                <img th:src="@{/img/balaclavas.jpg}" alt="" id="balcl">
             </a>
         </div>
         <div class="swiper-container" id="products-slider">
             <div class="swiper-wrapper">
                 <div class="swiper-slide">
                     <h4>ШЛЕМЫ</h4>
-                    <img src="/img/helmet.jpg" alt="">
+                    <img th:src="@{/img/helmet.jpg}" alt="">
                 </div>
                 <div class="swiper-slide">
                     <h4>КУРТКИ</h4>
-                    <img src="/img/jacket.jpg" alt="">
+                    <img th:src="@{/img/jacket.jpg}" alt="">
                 </div>
                 <div class="swiper-slide">
                     <h4>ПЕРЧАТКИ</h4>
-                    <img src="/img/gloves.png" alt="">
+                    <img th:src="@{/img/gloves.png}" alt="">
                 </div>
                 <div class="swiper-slide">
                     <h5>ШТАНЫ</h5>
-                    <img src="/img/trousers.jpg" alt="">
+                    <img th:src="@{/img/trousers.jpg}" alt="">
                 </div>
                 <div class="swiper-slide">
                     <h5>КОСТЮМЫ</h5>
-                    <img src="/img/overalls.jpg" alt="">
+                    <img th:src="@{/img/overalls.jpg}" alt="">
                 </div>
                 <div class="swiper-slide">
                     <h5>ОБУВЬ</h5>
-                    <img src="/img/shoes.jpg" alt="">
+                    <img th:src="@{/img/shoes.jpg}" alt="">
                 </div>
                 <div class="swiper-slide">
                     <h5>БАЛАКЛАВЫ</h5>
-                    <img src="/img/balaclavas.jpg" alt="">
+                    <img th:src="@{/img/balaclavas.jpg}" alt="">
                 </div>
             </div>
             <!-- Пагинация и кнопки навигации -->
@@ -102,17 +107,17 @@
             <h2>Why choose us ?</h2>
                 <div id="qualitys">
                     <div id="quality"> 
-                        <img src="/img/quality.png" alt="">
+                        <img th:src="@{/img/quality.png}" alt="">
                         <h5>Quality</h5>
                         <h3>In our work, we rely on<br>impeccable  product quality<br>and guarantee its<br>reliability. Our standards<br>comply with global<br>standards.</h3>
                     </div>
                     <div id="original">
-                        <img src="/img/eart.png" alt="">
+                        <img th:src="@{/img/eart.png}" alt="">
                         <h5>Original</h5>
                         <h3>We directly cooperate with<br>global brands. This<br>eliminates the risk of<br>purchasing counterfeits<br>or low-quality goods.</h3>
                     </div>
                     <div id="support">
-                        <img src="/img/support.png" alt="">
+                        <img th:src="@{/img/support.png}" alt="">
                         <h5>Support</h5>
                         <h3>Our team of professionals is<br>always ready to assist<br>you with any questions or<br>concerns, providing the<br>highest level of customer<br>service and support.</h3>
                     </div>     
@@ -120,15 +125,15 @@
     </main> 
     <footer>
         <div id="social-network">
-            <a href="" id="inst"><img src="/img/inst.jpg" alt=""></a>
-            <a href="" id="tg"><img src="/img/tg.jpg" alt="" ></a>
-            <a href="" id="vk"><img src="/img/vk.webp" alt="" ></a>
+            <a href="" id="inst"><img th:src="@{/img/inst.jpg}" alt=""></a>
+            <a href="" id="tg"><img th:src="@{/img/tg.jpg}" alt="" ></a>
+            <a href="" id="vk"><img th:src="@{/img/vk.webp}" alt="" ></a>
         </div>
         <p>© MotoSpirit. All rights reserved</p>
     </footer>
 </body>
 <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-<script src="/js/script.js"></script>
+<script th:src="@{/js/script.js}"></script>
 <script>
     var swiper = new Swiper('.swiper-container', {
         loop: true,
@@ -159,7 +164,7 @@
     });
 
     document.getElementById('register-button').onclick = function() {
-        window.location.href = '/login.html';
+        window.location.href = '/login';
     }
 </script>
 </html>

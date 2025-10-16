@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
 </head>
 <body>
     <main id="main-holder">
-        <h1 id="login-header">Login</h1>
+        <h1 id="login-header">Вход</h1>
         
         <div th:if="${param.error}" id="login-error-msg-holder">
           <p id="login-error-msg">Неверный email и/или пароль</p>
         </div>
+
+        <div th:if="${param.registered}" id="login-error-msg-holder">
+          <p id="login-error-msg" style="color: green; background-color: #e8f5e9; border-color: green;">Регистрация успешно завершена! Теперь вы можете войти.</p>
+        </div>
         
         <form th:action="@{/login}" method="post" id="login-form">
           <input type="email" name="email" id="email-field" class="login-form-field" placeholder="Email" required>
-          <input type="password" name="password" id="password-field" class="login-form-field" placeholder="Password" required>
+          <input type="password" name="password" id="password-field" class="login-form-field" placeholder="Пароль" required>
           <button type="submit" id="login-form-submit">Войти</button>
           <a th:href="@{/register}" id="register-button">Регистрация</a>
         </form>
-        
+    </main>
+    <script th:src="@{/js/jslgn.js}"></script>
 </body>
-<script src="jslgn.js"></script>
-</html>
+</html> 

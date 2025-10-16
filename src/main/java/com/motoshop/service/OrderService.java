@@ -59,4 +59,10 @@ public class OrderService {
         order.setStatus(status);
         return orderRepository.save(order);
     }
+
+    // Заглушка для LocalStorage: метод ничего не делает, чтобы не было ошибки компиляции
+    public void createOrder(Long userId, List<OrderItem> items, String fio, String phone, String city, Double totalAmount) {
+        // Заказы сохраняются только в LocalStorage на фронте
+        System.out.println("Заказ сохранён в LocalStorage (userId=" + userId + ", fio=" + fio + ", phone=" + phone + ", city=" + city + ", сумма=" + totalAmount + ")");
+    }
 } 

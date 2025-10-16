@@ -1,13 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const loginButton = document.getElementById('register-button');
     const userInfoContainer = document.getElementById('users-infos');
-    const currentUser = JSON.parse(localStorage.getItem('currentUser')); 
-
-    
-    if (currentUser && currentUser.email) {
-        console.log('Текущий пользователь:', currentUser);
-
-        loginButton.style.display = 'none'; 
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    console.log('localStorage[currentUser]:', localStorage.getItem('currentUser'));
+    if (userInfoContainer && currentUser && currentUser.email) {
         userInfoContainer.innerHTML = `
             <a href="userpage.html">
                 <img src="img/character-design.png" alt="" 
@@ -17,60 +12,97 @@ document.addEventListener('DOMContentLoaded', () => {
                 Выйти
             </button>
         `;
-
-       
         const logoutButton = document.getElementById('logout-button');
         logoutButton.addEventListener('click', () => {
-            localStorage.removeItem('currentUser'); 
-            loginButton.style.display = 'block';
-            userInfoContainer.innerHTML = ''; 
-            alert('Вы успешно вышли из системы!');
+            localStorage.removeItem('currentUser');
+            userInfoContainer.innerHTML = '';
+            console.log('Вы успешно вышли из системы!');
         });
     } else {
         console.log('Пользователь не авторизован');
     }
 
- 
-    loginButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.location.href = 'login.html';
-    });
-});
+    fetchProducts();
 
+    // --- Логика выбора размера ---
+    let selectedSize = '';
+    document.getElementById('first-btn').addEventListener('click', () => {
+        selectedSize = 'M';
+        highlightSizeButton('first-btn');
+    });
+    document.getElementById('second-btn').addEventListener('click', () => {
+        selectedSize = 'L';
+        highlightSizeButton('second-btn');
+    });
+    document.getElementById('third-btn').addEventListener('click', () => {
+        selectedSize = 'XL';
+        highlightSizeButton('third-btn');
+    });
+    document.getElementById('fourth-btn').addEventListener('click', () => {
+        selectedSize = 'XXL';
+        highlightSizeButton('fourth-btn');
+    });
+    function highlightSizeButton(buttonId) {
+        const buttons = document.querySelectorAll('.size button');
+        buttons.forEach(button => {
+            button.classList.remove('selected');
+        });
+        document.getElementById(buttonId).classList.add('selected');
+    }
+
+    // --- Обработчик на кнопку "Добавить в корзину" ---
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
+    if (!addToCartBtn) {
+        console.log('Кнопка addToCartBtn не найдена в DOM!');
+    }
+    if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                alert('Вы должны быть авторизованы, чтобы добавлять товары в корзину.');
+                console.log('currentUser отсутствует в localStorage при клике на корзину');
+                return;
+            }
+            if (!selectedSize) {
+                alert('Пожалуйста, выберите размер товара.');
+                return;
+            }
+            const productId = addToCartBtn.getAttribute('data-product-id');
+            fetch(`/api/cart/${currentUser.id}/add?productId=${productId}&quantity=1&category=helmet`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Ошибка при добавлении в корзину');
+                }
+                return response.json();
+            })
+            .then(data => {
+                alert('Товар успешно добавлен в корзину!');
+                const modalOverlay = document.querySelector('.modal-overlay');
+                if (modalOverlay) modalOverlay.classList.remove('visible');
+            })
+            .catch(error => {
+                alert('Ошибка при добавлении товара в корзину');
+                console.log(error.message);
+            });
+        });
+    }
+});
 
 async function fetchProducts() {
     try {
-        const response = await fetch('product.json'); 
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
-        const data = await response.json(); 
-        const helmets = data.helmet; 
-        const firsthelmet = [helmets[0]];
-        const secondhelmet = [helmets[1]];
-        const thirdhelmet = [helmets[2]];
-        const fourthhelmet = [helmets[3]];
-        const fifthhelmet = [helmets[4]];
-        const sixthhelmet = [helmets[5]];
-        const seventhhelmet = [helmets[6]];
-        const eighthhelmet = [helmets[7]];
-
-        renderProductsFirst(firsthelmet); 
-        renderProductsSecond(secondhelmet); 
-        renderProductsThird(thirdhelmet); 
-        renderProductsFourth(fourthhelmet); 
-        renderProductsFifth(fifthhelmet); 
-        renderProductsSixth(sixthhelmet); 
-        renderProductsSeventh(seventhhelmet); 
-        renderProductsEighth(eighthhelmet)
-       
-
-      
-
-        addModalFunctionality(); 
+        const response = await fetch('/api/helmets');
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+        const products = await response.json();
+        renderProducts(products);
+        addModalFunctionality();
     } catch (error) {
-        console.error('Error fetching the products:', error);
+        console.error('Ошибка при загрузке товаров:', error);
     }
 }
 
@@ -82,334 +114,105 @@ async function fetchProducts() {
 }
  */
 
-function renderProductsFirst(products) {
-    const productList = document.getElementById('product-first');
-    if (!productList) {
-        console.error('Element with id "product-first" not found!');
+function renderProducts(products) {
+    const list = document.getElementById('products-list');
+    if (!list) {
+        console.log('Контейнер products-list не найден!');
         return;
     }
-    productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.helmet_model}">
-            <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-            <h3>${product.helmet_price} руб.</h3>
+    list.innerHTML = products.map(product => `
+        <div class="product">
+            <img src="/api/helmets/${product.id}/image" alt="${product.brand} ${product.model}">
+            <p>Шлем ${product.brand} ${product.model}</p>
+            <h3>${product.price} руб.</h3>
             <hr>
-            <button class="quick-view-btn" 
-            data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                data-image="${product.image}" 
-                data-price="${product.helmet_price} руб.">
+            <button class="quick-view-btn"
+                data-id="${product.id}"
+                data-title="Шлем ${product.brand} ${product.model}"
+                data-image="/api/helmets/${product.id}/image"
+                data-description=""
+                data-price="${product.price} руб.">
                 Быстрый просмотр
             </button>
         </div>
     `).join('');
 }
 
+function addModalFunctionality() {
+    const quickViewButtons = document.querySelectorAll('.quick-view-btn');
+    const modalOverlay = document.querySelector('.modal-overlay');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const modalPrice = document.getElementById('modal-price');
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
 
+    quickViewButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const productId = button.getAttribute('data-id');
+            const image = button.getAttribute('data-image');
+            const title = button.getAttribute('data-title');
+            const description = button.getAttribute('data-description');
+            const price = button.getAttribute('data-price');
 
-
-    function renderProductsSecond(products) {
-        const productList = document.getElementById('product-second');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.helmet_model}">
-            <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-            <h3>${product.helmet_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-                data-image="${product.image}" 
-                data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                data-price="${product.helmet_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsThird(products) {
-        const productList = document.getElementById('product-third');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.helmet_model}">
-            <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-            <h3>${product.helmet_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-                data-image="${product.image}" 
-                data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                data-price="${product.helmet_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsFourth(products) {
-        const productList = document.getElementById('product-fourth');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.helmet_model}">
-            <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-            <h3>${product.helmet_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-                data-image="${product.image}" 
-                data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                data-price="${product.helmet_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsFifth(products) {
-        const productList = document.getElementById('product-fifth');            
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.helmet_model}">
-            <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-            <h3>${product.helmet_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-                data-image="${product.image}" 
-                data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                data-price="${product.helmet_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsSixth(products) {
-        const productList = document.getElementById('product-sixth');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-          <div class="product">
-            <img src="${product.image}" alt="${product.helmet_model}">
-            <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-            <h3>${product.helmet_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-                data-image="${product.image}" 
-                data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                data-price="${product.helmet_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsSeventh(products) {
-        const productList = document.getElementById('product-seventh');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.helmet_model}">
-            <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-            <h3>${product.helmet_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-                data-image="${product.image}" 
-                data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                data-price="${product.helmet_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsEighth(products) {
-        const productList = document.getElementById('product-eighth');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-             <div class="product">
-                <img src="${product.image}" alt="${product.helmet_model}">
-                <p> Шлем ${product.helmet_brand_name} ${product.helmet_model}</p>
-                <h3>${product.helmet_price} руб.</h3>
-                <hr>
-                <button class="quick-view-btn" 
-                data-title="Шлем ${product.helmet_brand_name} ${product.helmet_model}" 
-                    data-image="${product.image}" 
-                    data-price="${product.helmet_price} руб.">
-                    Быстрый просмотр
-                </button>
-            </div>
-        `).join('');
-    }
-
-
-
-
-    function addModalFunctionality() {
-        const quickViewButtons = document.querySelectorAll('.quick-view-btn');
-        const modalOverlay = document.querySelector('.modal-overlay');
-        const closeModalBtn = document.querySelector('.close-modal');
-    
-        const modalImage = document.getElementById('modal-image');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDescription = document.getElementById('modal-description');
-        const modalPrice = document.getElementById('modal-price');
-    
-        quickViewButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const image = button.getAttribute('data-image');
-                const title = button.getAttribute('data-title');
-                const description = button.getAttribute('data-description');
-                const price = button.getAttribute('data-price');
-    
-                
-                modalImage.src = image;
-                modalTitle.innerText = title;
-                modalDescription.innerText = description;
-                modalPrice.innerText = price;
-    
-                
-                modalOverlay.classList.add('visible');
-            });
+            modalImage.src = image;
+            modalTitle.innerText = title;
+            modalDescription.innerText = description;
+            modalPrice.innerText = price;
+            if (addToCartBtn) {
+                addToCartBtn.setAttribute('data-product-id', productId);
+                console.log('productId установлен в addToCartBtn:', productId);
+            } else {
+                console.log('addToCartBtn не найден при открытии модального окна!');
+            }
+            modalOverlay.classList.add('visible');
         });
-    
-      
-        closeModalBtn.addEventListener('click', () => {
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+        modalOverlay.classList.remove('visible');
+    });
+    modalOverlay.addEventListener('click', (event) => {
+        if (event.target === modalOverlay) {
             modalOverlay.classList.remove('visible');
-        });
-    
-       
-        modalOverlay.addEventListener('click', (event) => {
-            if (event.target === modalOverlay) {
-                modalOverlay.classList.remove('visible');
-            }
-        });
-    }
-
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const addToCartBtn = document.getElementById('add-to-cart-btn');
-            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-        
-            if (!currentUser) {
-                alert('Вы должны быть авторизованы, чтобы добавлять товары в корзину.');
-                return;
-            }
-        
-            const userCartKey = `cart_user_${currentUser.email}`;
-        
-            let selectedSize = ''; 
-        
-            document.getElementById('first-btn').addEventListener('click', () => {
-                selectedSize = 'M';
-                highlightSizeButton('first-btn');
-            });
-        
-            document.getElementById('second-btn').addEventListener('click', () => {
-                selectedSize = 'L';
-                highlightSizeButton('second-btn');
-            });
-        
-            document.getElementById('third-btn').addEventListener('click', () => {
-                selectedSize = 'XL';
-                highlightSizeButton('third-btn');
-            });
-        
-            document.getElementById('fourth-btn').addEventListener('click', () => {
-                selectedSize = 'XXL';
-                highlightSizeButton('fourth-btn');
-            });
-        
-            function highlightSizeButton(buttonId) {
-                const buttons = document.querySelectorAll('.size button');
-                buttons.forEach(button => {
-                    button.classList.remove('selected');
-                });
-                document.getElementById(buttonId).classList.add('selected');
-            }
-        
-            addToCartBtn.addEventListener('click', () => {
-                if (!selectedSize) {
-                    alert('Пожалуйста, выберите размер товара.');
-                    return;
-                }
-        
-                let userCart = JSON.parse(localStorage.getItem(userCartKey)) || [];
-                console.log('Текущая корзина пользователя:', userCart);
-        
-                const productData = {
-                    image: document.getElementById('modal-image').src,
-                    title: document.getElementById('modal-title').innerText,
-                    description: document.getElementById('modal-description').innerText,
-                    price: document.getElementById('modal-price').innerText,
-                    size: selectedSize,  
-                };
-        
-                userCart.push(productData);
-        
-                localStorage.setItem(userCartKey, JSON.stringify(userCart));
-                console.log('Обновлённая корзина пользователя:', userCart);
-        
-                alert('Товар добавлен в корзину!');
-            });
-        });
-
-
-    const firstBtn = document.getElementById('first-btn');
-    const secondBtn = document.getElementById('second-btn');
-    const thirdBtn = document.getElementById('third-btn');
-    const fourthBtn = document.getElementById('fourth-btn');
-    
-    
-    function resetActiveButtons() {
-        firstBtn.classList.remove('active');
-        secondBtn.classList.remove('active');
-        thirdBtn.classList.remove('active');
-        fourthBtn.classList.remove('active');
-    }
-    
-    
-    firstBtn.addEventListener('click', () => {
-        resetActiveButtons(); 
-        firstBtn.classList.add('active'); 
+        }
     });
-    
-    secondBtn.addEventListener('click', () => {
-        resetActiveButtons();
-        secondBtn.classList.add('active');
-    });
-    
-    thirdBtn.addEventListener('click', () => {
-        resetActiveButtons();
-        thirdBtn.classList.add('active');
-    });
-    
-    fourthBtn.addEventListener('click', () => {
-        resetActiveButtons();
-        fourthBtn.classList.add('active');
-    });
+}
 
+const firstBtn = document.getElementById('first-btn');
+const secondBtn = document.getElementById('second-btn');
+const thirdBtn = document.getElementById('third-btn');
+const fourthBtn = document.getElementById('fourth-btn');
 
-    fetchProducts(); 
+function resetActiveButtons() {
+    firstBtn.classList.remove('active');
+    secondBtn.classList.remove('active');
+    thirdBtn.classList.remove('active');
+    fourthBtn.classList.remove('active');
+}
+
+firstBtn.addEventListener('click', () => {
+    resetActiveButtons(); 
+    firstBtn.classList.add('active'); 
+});
+
+secondBtn.addEventListener('click', () => {
+    resetActiveButtons();
+    secondBtn.classList.add('active');
+});
+
+thirdBtn.addEventListener('click', () => {
+    resetActiveButtons();
+    thirdBtn.classList.add('active');
+});
+
+fourthBtn.addEventListener('click', () => {
+    resetActiveButtons();
+    fourthBtn.classList.add('active');
+});
+
+fetchProducts(); 
 
 
 

@@ -82,7 +82,7 @@ function showModal(product) {
     addToCartBtn.onclick = () => {
         const selectedSize = document.querySelector('.size button.selected');
         if (!selectedSize) {
-            alert('Пожалуйста, выберите размер');
+            console.log('Пожалуйста, выберите размер');
             return;
         }
 
@@ -108,15 +108,15 @@ function addToCart(productId, size) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            alert('Товар добавлен в корзину');
+            console.log('Товар добавлен в корзину');
             document.querySelector('.modal-overlay').classList.add('hidden');
         } else {
-            alert('Ошибка при добавлении товара в корзину');
+            console.log('Ошибка при добавлении товара в корзину');
         }
     })
     .catch(error => {
         console.error('Ошибка:', error);
-        alert('Произошла ошибка при добавлении товара в корзину');
+        console.log('Произошла ошибка при добавлении товара в корзину');
     });
 }
 

@@ -1,13 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const loginButton = document.getElementById('register-button');
     const userInfoContainer = document.getElementById('users-infos');
-    const currentUser = JSON.parse(localStorage.getItem('currentUser')); 
-
-    
-    if (currentUser && currentUser.email) {
-        console.log('Текущий пользователь:', currentUser);
-
-        loginButton.style.display = 'none'; 
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (userInfoContainer && currentUser && currentUser.email) {
         userInfoContainer.innerHTML = `
             <a href="userpage.html">
                 <img src="img/character-design.png" alt="" 
@@ -17,383 +11,182 @@ document.addEventListener('DOMContentLoaded', () => {
                 Выйти
             </button>
         `;
-
         const logoutButton = document.getElementById('logout-button');
         logoutButton.addEventListener('click', () => {
             localStorage.removeItem('currentUser'); 
-            loginButton.style.display = 'block';
             userInfoContainer.innerHTML = ''; 
-            alert('Вы успешно вышли из системы!');
+            console.log('Вы успешно вышли из системы!');
         });
     } else {
         console.log('Пользователь не авторизован');
     }
-
- 
-    loginButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.location.href = 'login.html';
+    fetchProducts();
+    // Корзина и выбор размера
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
+    let selectedSize = '';
+    document.getElementById('first-btn').addEventListener('click', () => {
+        selectedSize = '46';
+        highlightSizeButton('first-btn');
     });
-});
-
-
-async function fetchProducts() {
-    try {
-        const response = await fetch('product.json'); 
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
-        const data = await response.json(); 
-        const trouserss = data.trousers; 
-        const firsthelmet = [trouserss[0]];
-        const secondhelmet = [trouserss[1]];
-        const thirdhelmet = [trouserss[2]];
-        const fourthhelmet = [trouserss[3]];
-        const fifthhelmet = [trouserss[4]];
-        const sixthhelmet = [trouserss[5]];
-        const seventhhelmet = [trouserss[6]];
-        const eighthhelmet = [trouserss[7]];
-
-        renderProductsFirst(firsthelmet); 
-        renderProductsSecond(secondhelmet); 
-        renderProductsThird(thirdhelmet); 
-        renderProductsFourth(fourthhelmet); 
-        renderProductsFifth(fifthhelmet); 
-        renderProductsSixth(sixthhelmet); 
-        renderProductsSeventh(seventhhelmet); 
-        renderProductsEighth(eighthhelmet); 
-       
-        addModalFunctionality(); 
-    } catch (error) {
-        console.error('Error fetching the products:', error);
-    }
-}
-
-
-function renderProductsFirst(products) {
-    const productList = document.getElementById('product-first');
-    if (!productList) {
-        console.error('Element with id "product-first" not found!');
-        return;
-    }
-    productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-    `).join('');
-}
-
-    function renderProductsSecond(products) {
-        const productList = document.getElementById('product-second');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsThird(products) {
-        const productList = document.getElementById('product-third');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsFourth(products) {
-        const productList = document.getElementById('product-fourth');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsFifth(products) {
-        const productList = document.getElementById('product-fifth');            
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsSixth(products) {
-        const productList = document.getElementById('product-sixth');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsSeventh(products) {
-        const productList = document.getElementById('product-seventh');
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function renderProductsEighth(products) {
-        const productList = document.getElementById('product-eighth');            
-        if (!productList) {
-            console.error('Element with id "product-first" not found!');
-            return;
-        }
-        productList.innerHTML = products.map(product => `
-         <div class="product">
-            <img src="${product.image}" alt="${product.trousers_model}">
-            <p>Брюки ${product.trousers_brand_name} ${product.trousers_model}</p>
-            <h3>${product.trousers_price} руб.</h3>
-            <hr>
-            <button class="quick-view-btn" 
-            data-title="Брюки ${product.trousers_brand_name} ${product.trousers_model}" 
-                data-image="${product.image}" 
-                data-price="${product.trousers_price} руб.">
-                Быстрый просмотр
-            </button>
-        </div>
-        `).join('');
-    }
-
-    function addModalFunctionality() {
-        const quickViewButtons = document.querySelectorAll('.quick-view-btn');
-        const modalOverlay = document.querySelector('.modal-overlay');
-        const closeModalBtn = document.querySelector('.close-modal');
-    
-        const modalImage = document.getElementById('modal-image');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDescription = document.getElementById('modal-description');
-        const modalPrice = document.getElementById('modal-price');
-    
-        quickViewButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const image = button.getAttribute('data-image');
-                const title = button.getAttribute('data-title');
-                const description = button.getAttribute('data-description');
-                const price = button.getAttribute('data-price');
-    
-                
-                modalImage.src = image;
-                modalTitle.innerText = title;
-                modalDescription.innerText = description;
-                modalPrice.innerText = price;
-    
-                
-                modalOverlay.classList.add('visible');
-            });
-
+    document.getElementById('second-btn').addEventListener('click', () => {
+        selectedSize = '48';
+        highlightSizeButton('second-btn');
+    });
+    document.getElementById('third-btn').addEventListener('click', () => {
+        selectedSize = '50';
+        highlightSizeButton('third-btn');
+    });
+    document.getElementById('fourth-btn').addEventListener('click', () => {
+        selectedSize = '52';
+        highlightSizeButton('fourth-btn');
+    });
+    document.getElementById('fifth-btn').addEventListener('click', () => {
+        selectedSize = '54';
+        highlightSizeButton('fifth-btn');
+    });
+    function highlightSizeButton(buttonId) {
+        const buttons = document.querySelectorAll('.size button');
+        buttons.forEach(button => {
+            button.classList.remove('selected');
         });
-    
-        closeModalBtn.addEventListener('click', () => {
-            modalOverlay.classList.remove('visible');
-        });
-    
-       
-        modalOverlay.addEventListener('click', (event) => {
-            if (event.target === modalOverlay) {
-                modalOverlay.classList.remove('visible');
+        document.getElementById(buttonId).classList.add('selected');
+    }
+    if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                alert('Вы должны быть авторизованы, чтобы добавлять товары в корзину.');
+                return;
             }
+            const productId = addToCartBtn.getAttribute('data-product-id');
+            fetch(`/api/cart/${currentUser.id}/add?productId=${productId}&quantity=1&category=trousers`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Ошибка при добавлении в корзину');
+                }
+                return response.json();
+            })
+            .then(data => {
+                alert('Товар успешно добавлен в корзину!');
+            })
+            .catch(error => {
+                alert('Ошибка при добавлении товара в корзину');
+                console.log(error.message);
+            });
         });
     }
-
+    // Кнопки размеров (визуальное выделение)
     const firstBtn = document.getElementById('first-btn');
     const secondBtn = document.getElementById('second-btn');
     const thirdBtn = document.getElementById('third-btn');
     const fourthBtn = document.getElementById('fourth-btn');
     const fifthBtn = document.getElementById('fifth-btn');
- 
     function resetActiveButtons() {
         firstBtn.classList.remove('active');
         secondBtn.classList.remove('active');
         thirdBtn.classList.remove('active');
         fourthBtn.classList.remove('active');
         fifthBtn.classList.remove('active');
-  
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        const addToCartBtn = document.getElementById('add-to-cart-btn');
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-    
-        if (!currentUser) {
-            alert('Вы должны быть авторизованы, чтобы добавлять товары в корзину.');
-            return;
-        }
-    
-        const userCartKey = `cart_user_${currentUser.email}`;
-
-        let selectedSize = ''; 
-        
-        document.getElementById('first-btn').addEventListener('click', () => {
-            selectedSize = 'S';
-            highlightSizeButton('first-btn');
-        });
-    
-        document.getElementById('second-btn').addEventListener('click', () => {
-            selectedSize = 'M';
-            highlightSizeButton('second-btn');
-        });
-    
-        document.getElementById('third-btn').addEventListener('click', () => {
-            selectedSize = 'L';
-            highlightSizeButton('third-btn');
-        });
-    
-        document.getElementById('fourth-btn').addEventListener('click', () => {
-            selectedSize = 'XL';
-            highlightSizeButton('fourth-btn');
-        });
-
-        document.getElementById('fifth-btn').addEventListener('click', () => {
-            selectedSize = 'XXL';
-            highlightSizeButton('fifth-btn');
-        });
-    
-        function highlightSizeButton(buttonId) {
-            const buttons = document.querySelectorAll('.size button');
-            buttons.forEach(button => {
-                button.classList.remove('selected');
-            });
-            document.getElementById(buttonId).classList.add('selected');
-        }
-    
-        addToCartBtn.addEventListener('click', () => {
-            let userCart = JSON.parse(localStorage.getItem(userCartKey)) || [];
-            console.log('Текущая корзина пользователя:', userCart);
-    
-            const productData = {
-                image: document.getElementById('modal-image').src,
-                title: document.getElementById('modal-title').innerText,
-                description: document.getElementById('modal-description').innerText,
-                price: document.getElementById('modal-price').innerText,
-                size: selectedSize  ,
-            };
-    
-            userCart.push(productData);
-    
-            localStorage.setItem(userCartKey, JSON.stringify(userCart));
-            console.log('Обновлённая корзина пользователя:', userCart);
-    
-            alert('Товар добавлен в корзину!');
-        });
+    firstBtn.addEventListener('click', () => {
+        resetActiveButtons();
+        firstBtn.classList.add('active');
     });
-    
-       
     secondBtn.addEventListener('click', () => {
         resetActiveButtons();
         secondBtn.classList.add('active');
     });
-    
     thirdBtn.addEventListener('click', () => {
         resetActiveButtons();
         thirdBtn.classList.add('active');
     });
-    
     fourthBtn.addEventListener('click', () => {
         resetActiveButtons();
         fourthBtn.classList.add('active');
     });
-
-     fifthBtn.addEventListener('click', () => {
+    fifthBtn.addEventListener('click', () => {
         resetActiveButtons();
         fifthBtn.classList.add('active');
     });
+});
 
+async function fetchProducts() {
+    try {
+        const response = await fetch('/api/trousers');
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+        const products = await response.json();
+        renderProducts(products);
+        addModalFunctionality();
+    } catch (error) {
+        console.error('Ошибка при загрузке товаров:', error);
+    }
+}
 
+function renderProducts(products) {
+    const list = document.getElementById('products-list');
+    if (!list) {
+        console.log('Контейнер products-list не найден!');
+        return;
+    }
+    list.innerHTML = products.map(product => `
+        <div class="product">
+            <img src="/api/trousers/${product.id}/image" alt="${product.brand} ${product.model}">
+            <p>Брюки ${product.brand} ${product.model}</p>
+            <h3>${product.price} руб.</h3>
+            <hr>
+            <button class="quick-view-btn"
+                data-id="${product.id}"
+                data-title="Брюки ${product.brand} ${product.model}"
+                data-image="/api/trousers/${product.id}/image"
+                data-description=""
+                data-price="${product.price} руб.">
+                Быстрый просмотр
+            </button>
+        </div>
+    `).join('');
+}
 
-    fetchProducts(); 
+function addModalFunctionality() {
+    const quickViewButtons = document.querySelectorAll('.quick-view-btn');
+    const modalOverlay = document.querySelector('.modal-overlay');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const modalPrice = document.getElementById('modal-price');
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
+    quickViewButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const productId = button.getAttribute('data-id');
+            const image = button.getAttribute('data-image');
+            const title = button.getAttribute('data-title');
+            const description = button.getAttribute('data-description');
+            const price = button.getAttribute('data-price');
+            modalImage.src = image;
+            modalTitle.innerText = title;
+            modalDescription.innerText = description;
+            modalPrice.innerText = price;
+            if (addToCartBtn) {
+                addToCartBtn.setAttribute('data-product-id', productId);
+            }
+            modalOverlay.classList.add('visible');
+        });
+    });
+    closeModalBtn.addEventListener('click', () => {
+        modalOverlay.classList.remove('visible');
+    });
+    modalOverlay.addEventListener('click', (event) => {
+        if (event.target === modalOverlay) {
+            modalOverlay.classList.remove('visible');
+        }
+    });
+}
 
 
 
